@@ -21,7 +21,8 @@ jobs:
           python-version: "3.12"
       - run: python .github/scripts/live.py
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # optional: add a GH_STATS_TOKEN secret (classic PAT, read:user) to include private-repo commits
+          GITHUB_TOKEN: ${{ secrets.GH_STATS_TOKEN || secrets.GITHUB_TOKEN }}
           GH_USER: ${{ github.repository_owner }}
       - name: Commit if changed
         run: |
